@@ -90,3 +90,35 @@ function initStickyFinancingCta() {
   }
   toggleStickyBar();
 }
+
+/* Lead-form consent: the ONE place this site's consent wording lives.
+   Wording mirrors axiantpartners.com match.html (Terms/Privacy + calls consent, required;
+   separate optional SMS box), adapted to this site's name. Inserted above the submit button of
+   every lead form (.referral-form / Formspree forms). The terms box is required, so the browser
+   blocks submit until it is checked; checked boxes post as agreeToTerms=yes / smsConsent=yes. */
+const LEAD_CONSENT_TERMS = "I agree to the Commercial Vehicle Guide <a href=\"/privacy-policy.html\" target=\"_blank\">Privacy Policy</a> and <a href=\"/terms-and-conditions.html\" target=\"_blank\">Terms and Conditions</a>, and I consent to receive calls from Axiant Partners at the phone number I provided, including through automated technology, about my inquiry and financing options. Consent is not a condition of any purchase.";
+const LEAD_CONSENT_SMS = "(Optional) I agree to receive SMS text messages from Axiant Partners at the phone number provided about my financing request, application status and next steps. Consent is not a condition of any purchase. Msg &amp; data rates may apply. Msg frequency varies. Reply STOP to opt out, HELP for help. See our <a href=\"/privacy-policy.html\" target=\"_blank\">Privacy Policy</a> and <a href=\"/terms-and-conditions.html\" target=\"_blank\">Terms</a>.";
+
+function addLeadConsent() {
+  document.querySelectorAll('form').forEach((form) => {
+    const isLead =
+      form.classList.contains('referral-form') ||
+      /formspree\.io/i.test(form.getAttribute('action') || '');
+    if (!isLead || form.querySelector('.lead-consent')) return;
+    const btn = form.querySelector('button[type="submit"], input[type="submit"]');
+    if (!btn) return;
+    const box = document.createElement('div');
+    box.className = 'lead-consent';
+    box.innerHTML =
+      '<label class="lead-consent__item"><input type="checkbox" name="agreeToTerms" value="yes" required><span>' + LEAD_CONSENT_TERMS + '</span></label>' +
+      '<label class="lead-consent__item"><input type="checkbox" name="smsConsent" value="yes"><span>' + LEAD_CONSENT_SMS + '</span></label>';
+    const anchor = btn.closest('.form-actions') || btn;
+    anchor.parentNode.insertBefore(box, anchor);
+  });
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', addLeadConsent);
+} else {
+  addLeadConsent();
+}
