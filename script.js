@@ -1,3 +1,14 @@
+/* Lead routing to the Axiant CRM: load /lead-crm.js on every page (attribution is
+   first-touch, so it has to run on the page the visitor lands on). Forms keep
+   posting to Formspree exactly as before; lead-crm.js adds a copy to /api/lead. */
+(function () {
+  if (document.querySelector('script[src="/lead-crm.js"]')) return;
+  var s = document.createElement('script');
+  s.src = '/lead-crm.js';
+  s.defer = true;
+  document.head.appendChild(s);
+})();
+
 /**
  * Site-wide behaviors: demo form guard, sticky financing CTA bar.
  * Sticky bar show/hide matches commercialfinancereferrals.com (axiant-referral-landing-baseline) logic.
