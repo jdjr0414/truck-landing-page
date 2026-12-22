@@ -113,7 +113,15 @@ function originAllowed(request, site) {
   } catch {
     return false;
   }
-  return site.hosts.includes(host) || host === "localhost" || host === "127.0.0.1";
+  if (host === "localhost" || host === "127.0.0.1") return true;
+  // Also this account's preview URLs, so a test lead can be sent before merging:
+  // <branch>-<worker>.<acct>.workers.dev and <hash>.<project>.pages.dev.
+  return site.hosts.some(
+    (h) =>
+      host === h ||
+      (h.endsWith(".workers.dev") && host.endsWith(`-${h}`)) ||
+      (h.endsWith(".pages.dev") && host.endsWith(`.${h}`)),
+  );
 }
 
 /**

@@ -128,6 +128,16 @@ test("CRM unreachable is 504", async () => {
   assert.equal(r.status, 504);
 });
 
+test("preview hosts of this Worker / Pages project are allowed, look-alikes are not", async () => {
+  const site = { ...SITE, hosts: ["test.example", "w.acct.workers.dev", "proj.pages.dev"] };
+  const f = mockFetch();
+  const env = { CRM_INTAKE_SHARED_KEY: KEY };
+  for (const o of ["https://feature-x-w.acct.workers.dev", "https://abc123.proj.pages.dev"])
+    assert.equal((await handleLead(req(LEAD, { origin: o }), env, site, f)).status, 201, o);
+  for (const o of ["https://w.acct.workers.dev.evil.example", "https://evilw.acct.workers.dev", "https://xproj.pages.dev"])
+    assert.equal((await handleLead(req(LEAD, { origin: o }), env, site, f)).status, 403, o);
+});
+
 test("bad or foreign reference numbers are replaced; form_type is constrained", () => {
   const p1 = buildCrmPayload({ email: "a@b.co", referenceNumber: "AXP-OTHER-1-2", form_type: "match_partial" }, SITE);
   assert.match(p1.referenceNumber, /^AXP-TST-[A-Z0-9]+-[A-Z0-9]{5}$/);
