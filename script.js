@@ -98,7 +98,6 @@ function initStickyFinancingCta() {
    blocks submit until it is checked; checked boxes post as agreeToTerms=yes / smsConsent=yes. */
 const LEAD_CONSENT_TERMS = "I agree to the Commercial Vehicle Guide <a href=\"/privacy-policy.html\" target=\"_blank\">Privacy Policy</a> and <a href=\"/terms-and-conditions.html\" target=\"_blank\">Terms and Conditions</a>, and I consent to receive calls from Axiant Partners at the phone number I provided, including through automated technology, about my inquiry and financing options. Consent is not a condition of any purchase.";
 const LEAD_CONSENT_SMS = "(Optional) I agree to receive SMS text messages from Axiant Partners at the phone number provided about my financing request, application status and next steps. Consent is not a condition of any purchase. Msg &amp; data rates may apply. Msg frequency varies. Reply STOP to opt out, HELP for help. See our <a href=\"/privacy-policy.html\" target=\"_blank\">Privacy Policy</a> and <a href=\"/terms-and-conditions.html\" target=\"_blank\">Terms</a>.";
-const LEAD_CONSENT_PARTNER = "(Optional) I agree that Axiant Partners' lending partners and marketing partners, including lead buyers, may call and text me at the phone number I provided about financing and other products and services, including with autodialed calls, automated text messages, and prerecorded or artificial voice messages. Consent is not a condition of any purchase. Msg &amp; data rates may apply. Msg frequency varies. Reply STOP to a partner's text to opt out. See our <a href=\"/privacy-policy.html\" target=\"_blank\">Privacy Policy</a> and <a href=\"/terms-and-conditions.html\" target=\"_blank\">Terms</a>.";
 
 function addLeadConsent() {
   document.querySelectorAll('form').forEach((form) => {
@@ -112,8 +111,7 @@ function addLeadConsent() {
     box.className = 'lead-consent';
     box.innerHTML =
       '<label class="lead-consent__item"><input type="checkbox" name="agreeToTerms" value="yes" required><span>' + LEAD_CONSENT_TERMS + '</span></label>' +
-      '<label class="lead-consent__item"><input type="checkbox" name="smsConsent" value="yes"><span>' + LEAD_CONSENT_SMS + '</span></label>' +
-      '<label class="lead-consent__item"><input type="checkbox" name="partnerConsent" value="yes"><span>' + LEAD_CONSENT_PARTNER + '</span></label>';
+      '<label class="lead-consent__item"><input type="checkbox" name="smsConsent" value="yes"><span>' + LEAD_CONSENT_SMS + '</span></label>';
     const anchor = btn.closest('.form-actions') || btn;
     anchor.parentNode.insertBefore(box, anchor);
   });
