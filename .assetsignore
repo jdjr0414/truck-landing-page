@@ -1,0 +1,3 @@
+# Repo files that must not be uploaded as static assets.
+# worker/ is the /api/lead Worker source (bundled separately as the Worker script).
+worker
